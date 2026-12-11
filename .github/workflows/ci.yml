@@ -49,3 +49,15 @@ jobs:
       - name: Test (v2)
         working-directory: ./v2
         run: go test -v -race -cover ./...
+
+      - name: Alloc regression test (v2)
+        working-directory: ./v2
+        run: go test -v -count=1 -run TestV2Allocs ./...
+
+      - name: Vet (v2/prptest)
+        working-directory: ./v2/prptest
+        run: go vet ./...
+
+      - name: Test (v2/prptest)
+        working-directory: ./v2/prptest
+        run: go test -v -race ./...
